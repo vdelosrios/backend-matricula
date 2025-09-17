@@ -1,20 +1,15 @@
 const { Sequelize } = require('sequelize');
 require('dotenv').config();
 
-const sequelize = new Sequelize(
-  process.env.DB_NAME,
-  process.env.DB_USER,
-  process.env.DB_PASSWORD,
-  {
-    host: process.env.DB_HOST,
-    dialect: 'postgres',
-    port: process.env.DB_PORT,
-    logging: false,
-    dialectOptions: {
-      ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
-    },
-  }
-);
+const sequelize = new Sequelize(process.env.DATABASE_URL, {
+  dialect: 'postgres',
+  logging: false,
+  dialectOptions: {
+    ssl: process.env.NODE_ENV === 'production'
+      ? { rejectUnauthorized: false }
+      : false,
+  },
+});
 
 const db = {};
 
@@ -26,7 +21,7 @@ db.User = require('./user')(sequelize, Sequelize);
 db.Student = require('./student')(sequelize, Sequelize);
 db.Falta = require('./falta')(sequelize, Sequelize);
 
-// Definir asociaciones
+// Asociaciones
 db.Student.hasMany(db.Falta, {
   foreignKey: 'studentCodigo',
   onDelete: 'CASCADE',
@@ -40,4 +35,5 @@ db.Falta.belongsTo(db.Student, {
 });
 
 module.exports = db;
+
 
