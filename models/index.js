@@ -10,6 +10,9 @@ const sequelize = new Sequelize(
     dialect: 'postgres',
     port: process.env.DB_PORT,
     logging: false,
+    dialectOptions: {
+      ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+    },
   }
 );
 
@@ -37,3 +40,4 @@ db.Falta.belongsTo(db.Student, {
 });
 
 module.exports = db;
+
