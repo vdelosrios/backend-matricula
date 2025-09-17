@@ -8,6 +8,7 @@ const sequelize = new Sequelize(process.env.DATABASE_URL, {
     ssl: process.env.NODE_ENV === 'production'
       ? { rejectUnauthorized: false }
       : false,
+    family: 4, // 👈 fuerza uso de IPv4 en lugar de IPv6
   },
 });
 
@@ -35,5 +36,6 @@ db.Falta.belongsTo(db.Student, {
 });
 
 module.exports = db;
+
 
 
